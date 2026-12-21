@@ -20,8 +20,12 @@ for real once already, where a just-fixed tile URL still got baked in from
 a stale cache until an export with `--clear`:
 
 ```bash
-npx expo export -p web --clear
+EXPO_PUBLIC_NPS_API_KEY= npx expo export -p web --clear
 ```
+
+The empty `EXPO_PUBLIC_NPS_API_KEY=` (Git Bash syntax) keeps the National Park
+Service key out of this public repo. Without it the site shows closures and
+permits, and points to the phone app for live park alerts.
 
 Then, in this repo: **wipe the previous build output first** (a plain
 `cp -r` won't remove old files whose content-hashed name no longer matches,
